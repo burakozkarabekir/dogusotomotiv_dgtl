@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Türkiye Otomotiv Pazarı — Marka Karşılaştırma</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='16' r='7' fill='%232a78d6'/%3E%3Ccircle cx='23' cy='16' r='7' fill='%23eb6834'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust-bar">
+    <div class="kap ust-bar-ic">
+      <div>
+        <p class="ust-etiket">ODMD Perakende Satış Verileri</p>
+        <h1>Türkiye Otomotiv Pazarı <span class="ince">· Marka Karşılaştırma</span></h1>
+      </div>
+      <p class="donem-etiketi" id="veri-donemi"></p>
+    </div>
+  </header>
+
+  <main class="kap">
+    <section class="kontrol-bar" aria-label="Karşılaştırma seçimleri">
+      <div class="secim">
+        <span class="anahtar anahtar-1" aria-hidden="true"></span>
+        <div>
+          <label for="marka1">1. Marka</label>
+          <select id="marka1"></select>
+        </div>
+      </div>
+      <div class="vs" aria-hidden="true">↔</div>
+      <div class="secim">
+        <span class="anahtar anahtar-2" aria-hidden="true"></span>
+        <div>
+          <label for="marka2">2. Marka</label>
+          <select id="marka2"></select>
+        </div>
+      </div>
+      <div class="donem-grubu" role="group" aria-label="Grafik dönemi">
+        <button type="button" data-ay="3">Son 3 Ay</button>
+        <button type="button" data-ay="6">Son 6 Ay</button>
+        <button type="button" data-ay="12" class="secili">Son 12 Ay</button>
+      </div>
+    </section>
+
+    <section id="kpi" class="kpi-bolge" aria-label="Özet göstergeler"></section>
+
+    <div class="grafik-izgara">
+      <article class="kart">
+        <div class="kart-baslik">
+          <h2>Aylık satış adedi</h2>
+          <div class="gosterge" id="gosterge-satis"></div>
+        </div>
+        <div class="grafik-alani" id="grafik-satis"></div>
+      </article>
+
+      <article class="kart">
+        <div class="kart-baslik">
+          <h2>Pazar payı (%)</h2>
+          <div class="gosterge" id="gosterge-pay"></div>
+        </div>
+        <div class="grafik-alani" id="grafik-pay"></div>
+      </article>
+    </div>
+
+    <article class="kart">
+      <div class="kart-baslik">
+        <h2>Segment kırılımı <span class="kart-alt">markanın 12 aylık satışları içindeki pay</span></h2>
+      </div>
+      <div id="grafik-segment"></div>
+    </article>
+
+    <details class="kart tablo-kart">
+      <summary>Tablo görünümü</summary>
+      <div id="tablo"></div>
+    </details>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kap">
+      <p id="kaynak-notu"></p>
+      <p class="kucuk">Rakamlar ODMD aylık bültenlerine dayalı yaklaşık değerlerdir; veriler
+        <code>data/odmd-verileri.json</code> dosyasından okunur ve her ay güncellenebilir.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
